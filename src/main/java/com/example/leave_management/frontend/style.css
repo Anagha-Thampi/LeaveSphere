@@ -1,0 +1,710 @@
+/* ==========================================================================
+   LEAVESPHERE BRAND DESIGN SYSTEM - COMMON CORE STYLESHEET
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Main Theme Color Canvas Tokens */
+    --bg-canvas: #fff5f5;
+    --bg-sidebar: #4c0519;
+    --bg-surface: #ffffff;
+    --text-primary: #881337;
+    --text-secondary: #9f1239;
+    --border-subtle: #ffe4e6;
+
+    /* Interactive Identity Brand Colors */
+    --brand-color: #e11d48;
+    --brand-color-hover: #be123c;
+
+    /* Semantic Status Indicators */
+    --status-approved: #10b981;
+    --status-pending: #f59e0b;
+    --status-rejected: #ef4444;
+
+    /* Background Status Pill Colors */
+    --bg-approved: #dcfce7;
+    --bg-pending: #fef3c7;
+    --bg-rejected: #fee2e2;
+}
+
+/* --- Global Reset Layouts --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   LANDING / LOGIN PAGES ARCHITECTURE (PORTALS & LOGIN)
+   ========================================================================== */
+
+body.auth-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top right, #ffe4e6 0%, var(--bg-canvas) 60%);
+    padding: 1.5rem;
+}
+
+.overlay {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero {
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+}
+
+.hero.auth-width {
+    max-width: 450px;
+}
+
+.hero h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--bg-sidebar);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 3.5rem;
+    font-weight: 400;
+}
+
+.hero.auth-width .subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* --- Premium Link Portal Grids & Cards --- */
+.portal-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 4rem;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--bg-surface);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 6px -1px rgba(136, 19, 55, 0.02), 0 10px 15px -3px rgba(136, 19, 55, 0.04);
+    padding: 3rem 2rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(225, 29, 72, 0.1), 0 10px 10px -5px rgba(136, 19, 55, 0.02);
+    border-color: #fecdd3;
+}
+
+.login-card {
+    padding: 2.5rem 2rem;
+    text-align: left;
+    align-items: stretch;
+    margin-bottom: 2.5rem;
+}
+
+.top-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background-color: var(--border-subtle);
+    transition: background-color 0.3s;
+}
+
+.card:hover .top-border {
+    background-color: var(--brand-color);
+}
+
+/* --- Image Asset Wrapping --- */
+.icon-section {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #fffbfa;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.login-card .icon-section {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem auto;
+}
+
+.card:hover .icon-section {
+    transform: scale(1.05);
+    border-color: #fecdd3;
+}
+
+.icon-section img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.login-card .icon-section img {
+    width: 45px;
+    height: 45px;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--bg-sidebar);
+    margin-bottom: 1.25rem;
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bg-sidebar);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+}
+
+/* --- Feature Pills Container --- */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.features span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 280px;
+}
+
+/* --- Input Forms Controls --- */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+}
+
+.input-group i {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background-color: #fffbfa;
+    color: var(--bg-sidebar);
+    font-size: 0.95rem;
+    font-weight: 400;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--brand-color);
+    background-color: var(--bg-surface);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+}
+
+.forgot-link {
+    align-self: flex-end;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brand-color);
+    text-decoration: none;
+    margin-bottom: 1.75rem;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: var(--brand-color-hover);
+    text-decoration: underline;
+}
+
+/* --- Action Accent Interactive Buttons --- */
+.card button, .login-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--bg-sidebar);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.card button {
+    pointer-events: none; /* Safely avoids nested event triggers inside portal layout link items */
+}
+
+.card:hover button, .login-btn:hover {
+    background-color: var(--brand-color);
+}
+
+#message {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--status-rejected);
+    text-align: center;
+    margin-top: 1rem;
+    min-height: 20px;
+}
+
+.register-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+}
+
+.register-text a {
+    color: var(--brand-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.register-text a:hover {
+    color: var(--brand-color-hover);
+    text-decoration: underline;
+}
+
+/* --- Simple Auth Footers --- */
+.hero footer {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.hero.auth-width footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.5rem;
+}
+
+.hero footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.2s;
+}
+
+.hero footer a:hover {
+    color: var(--brand-color);
+}
+
+
+/* ==========================================================================
+   INTERNAL WORKSPACE DASHBOARD FRAMEWORKS (MANAGERS & LEAVE VIEWS)
+   ========================================================================== */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Navigation Menu Panel --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem 1.5rem;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+    color: #ffffff;
+}
+
+.sidebar .menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar .menu a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.sidebar .menu li.active a, .sidebar .menu a:hover {
+    color: #ffffff;
+    background-color: #630b24;
+}
+
+.sidebar .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.sidebar .logout-btn:hover {
+    color: #ffffff;
+    background-color: #7f1d1d33;
+}
+
+/* --- Core Main Window Workspace Container --- */
+.dashboard-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 2rem 2.5rem;
+    max-width: 1400px;
+}
+
+.dashboard-main h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 2rem;
+}
+
+/* --- Global Dashboard Card Platforms --- */
+.dashboard-card {
+    background-color: var(--bg-surface);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+}
+
+.dashboard-card.history-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* --- Metric Stats Layout Grids --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stats-grid .dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stats-grid h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.stats-grid p {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* --- Manager Layout Splitting System --- */
+.manager-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.manager-content-grid h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Leave Graphic Pie Display --- */
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+    gap: 2rem;
+}
+
+.manager-pie-chart {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    /* 45 Approved (69%) / 8 Rejected (12%) / 12 Pending (19%) Breakdown Matrix */
+    background: conic-gradient(
+        var(--status-approved) 0% 69%,
+        var(--status-rejected) 69% 81%,
+        var(--status-pending) 81% 100%
+    );
+    position: relative;
+    box-shadow: inset 0 0 0 25px var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legend {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* --- Employee Activity Feed Lists --- */
+.employee-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.employee-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.employee-list li:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(136, 19, 55, 0.05);
+}
+
+.employee-list li span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DATA TABLES SECTIONS
+   ========================================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.leave-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.leave-table th {
+    background-color: #fffbfa;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.leave-table td {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.leave-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.leave-table tbody tr:hover {
+    background-color: #fffbfa;
+}
+
+/* --- Color-Coded Status Badges --- */
+.status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.pending-status { background-color: var(--bg-pending); color: var(--status-pending); }
+.approved-status { background-color: var(--bg-approved); color: var(--status-approved); }
+.rejected-status { background-color: var(--bg-rejected); color: var(--status-rejected); }
+
+/* --- Table Action Grid Cells --- */
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.approve-btn, .reject-btn {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.approve-btn { color: var(--status-approved); }
+.approve-btn:hover {
+    background-color: var(--status-approved);
+    color: #ffffff;
+    border-color: var(--status-approved);
+}
+
+.reject-btn { color: var(--status-rejected); }
+.reject-btn:hover {
+    background-color: var(--status-rejected);
+    color: #ffffff;
+    border-color: var(--status-rejected);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT CONFIGURATIONS & BREAKER BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .manager-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 70px; padding: 2rem 0.5rem; align-items: center; }
+    .sidebar .logo, .sidebar span, .sidebar .menu a span, .sidebar .logout-btn span { font-size: 0; display: none; }
+    .sidebar .menu a, .sidebar .logout-btn { justify-content: center; padding: 0.8rem; }
+    .dashboard-main { margin-left: 70px; padding: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .subtitle { font-size: 1rem; margin-bottom: 2rem; }
+    .portal-container { grid-template-columns: 1fr; }
+}

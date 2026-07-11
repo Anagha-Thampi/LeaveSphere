@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration | LeaveSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- Core Theme Settings --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-canvas: #fff5f5;
+            --bg-sidebar: #4c0519;
+            --bg-surface: #ffffff;
+            --text-primary: #881337;
+            --text-secondary: #9f1239;
+            --border-subtle: #ffe4e6;
+
+            --brand-color: #e11d48;
+            --brand-color-hover: #be123c;
+        }
+
+        /* --- Global Reset Layouts --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #ffe4e6 0%, var(--bg-canvas) 60%);
+            padding: 1.5rem;
+        }
+
+        /* --- Overlay Framing --- */
+        .overlay {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero {
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- Modern Card Shell --- */
+        .card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 4px 6px -1px rgba(136, 19, 55, 0.02), 0 10px 15px -3px rgba(136, 19, 55, 0.04);
+            padding: 2.5rem 2rem;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Image Asset Wrapping --- */
+        .icon-section {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .icon-section img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-sidebar);
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- Form Elements --- */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.75rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background-color: #fffbfa;
+            color: var(--bg-sidebar);
+            font-size: 0.95rem;
+            font-weight: 400;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--brand-color);
+            background-color: var(--bg-surface);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+
+        /* --- Interactive System Action Buttons --- */
+        .login-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--bg-sidebar);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .login-btn:hover {
+            background-color: var(--brand-color);
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--brand-color);
+            text-decoration: underline;
+        }
+
+        /* --- Response Alert Area --- */
+        #message {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #ef4444;
+            text-align: center;
+            margin-top: 1rem;
+            min-height: 20px;
+        }
+
+        /* --- Success Dialog Modal Popup System --- */
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(76, 5, 25, 0.4);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 1.5rem;
+        }
+
+        .popup-content {
+            background: var(--bg-surface);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            color: #10b981;
+            margin-bottom: 1.25rem;
+        }
+
+        .popup-content h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--bg-sidebar);
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-content p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .popup-btn {
+            display: block;
+            width: 100%;
+            padding: 0.85rem;
+            background-color: var(--bg-sidebar);
+            color: #ffffff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .popup-btn:hover {
+            background-color: var(--brand-color);
+        }
+
+        footer {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="hero">
+        <div class="card login-card">
+
+            <div class="icon-section">
+                <img src="employee.png" alt="Employee System Icon">
+            </div>
+
+            <h2 class="login-title">Employee Registration</h2>
+
+            <form id="registerForm">
+                <label for="name">Name</label>
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input id="name" type="text" placeholder="Enter your name" required>
+                </div>
+
+                <label for="email">Email Address</label>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input id="email" type="email" placeholder="email@company.com" required>
+                </div>
+
+                <label for="password">Password</label>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="password" type="password" placeholder="Create password" required>
+                </div>
+
+                <button class="login-btn" type="submit">REGISTER</button>
+
+                <!-- Dynamic feedback text hook space -->
+                <p id="message"></p>
+
+                <a href="emplogin.html" class="back-btn">BACK TO LOGIN</a>
+            </form>
+
+        </div>
+
+        <footer>
+            &copy; 2026 LeaveSphere Platform. | Terms | Privacy
+        </footer>
+    </div>
+</div>
+
+<!-- Success Popup Frame -->
+<div id="successPopup" class="popup">
+    <div class="popup-content">
+        <i class="fa-solid fa-circle-check success-icon"></i>
+        <h2>Registration Successful!</h2>
+        <p>Your employee account has been created successfully.</p>
+        <a href="emplogin.html" class="popup-btn">BACK TO LOGIN</a>
+    </div>
+</div>
+<div id="errorPopup" class="popup">
+    <div class="popup-content">
+        <i class="fa-solid fa-circle-xmark error-icon"></i>
+        <h2>Registration Failed</h2>
+        <p id="errorMessage"></p>
+        <button class="popup-btn" onclick="closeErrorPopup()">
+            OK
+        </button>
+    </div>
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", registerUser);
+
+    async function registerUser(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const user = {
+
+        name: name,
+
+        email: email,
+
+        password: password
+
+    };
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:8080/auth/register",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify(user)
+            }
+        );
+
+        if(response.ok){
+
+            document.getElementById(
+                "successPopup"
+            ).style.display = "flex";
+
+            document.getElementById(
+                "registerForm"
+            ).reset();
+
+        }
+        else{
+
+    const error =
+        await response.json();
+
+    document.getElementById(
+        "errorMessage"
+    ).innerText =
+        error.message;
+
+    document.getElementById(
+        "errorPopup"
+    ).style.display =
+        "flex";
+}
+    }
+    catch(error){
+
+    console.error(error);
+
+    document.getElementById(
+        "errorMessage"
+    ).innerText =
+        "Unable to connect to server.";
+
+    document.getElementById(
+        "errorPopup"
+    ).style.display =
+        "flex";
+
+}
+
+}
+    function closeErrorPopup(){
+
+    document.getElementById(
+        "errorPopup"
+    ).style.display =
+        "none";
+
+}
+</script>
+
+</body>
+</html>

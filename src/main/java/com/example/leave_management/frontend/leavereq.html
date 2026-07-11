@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Requests | LeaveSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- Core Theme Settings --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+       :root {
+    --bg-canvas: #fff5f5;
+    --bg-sidebar: #4c0519;
+    --bg-surface: #ffffff;
+    --text-primary: #881337;
+    --text-secondary: #9f1239;
+    --border-subtle: #ffe4e6;
+
+    --brand-color: #e11d48;
+    --brand-color-hover: #be123c;
+
+    /* Semantic Status Indicators */
+    --status-approved: #10b981;
+    --status-pending: #f59e0b;
+    --status-rejected: #ef4444;
+}
+
+        /* --- Global Reset Layouts --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 2.5rem;
+            padding-left: 0.5rem;
+            color: #ffffff;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .menu li.active a, .menu a:hover {
+            color: #ffffff;
+            background-color: #1e293b;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            color: #ffffff;
+            background-color: #7f1d1d33;
+        }
+
+        /* --- Workspace Main Framework --- */
+        .dashboard-main {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem 2.5rem;
+            max-width: 1400px;
+        }
+
+        .dashboard-main h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Global Component Cards --- */
+        .dashboard-card {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* --- Responsive Interactive Data Tables --- */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .leave-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .leave-table th {
+            background-color: #f8fafc;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .leave-table td {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        .leave-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .leave-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* --- Status Decorative Badges --- */
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .approved-status{
+    color:#10b981;
+    font-weight:600;
+}
+
+.pending-status{
+    color:#f59e0b;
+    font-weight:600;
+}
+
+.rejected-status{
+    color:#ef4444;
+    font-weight:600;
+}
+        /* --- Operational Action Button Elements --- */
+        .actions-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .approve-btn, .reject-btn {
+            padding: 0.45rem 0.85rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            background: var(--bg-surface);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .approve-btn {
+            color: #10b981;
+        }
+        .approve-btn:hover {
+            background-color: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+        }
+
+        .reject-btn {
+            color: #ef4444;
+        }
+        .reject-btn:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+
+        /* --- Responsive Structural Design Rules --- */
+        @media (max-width: 768px) {
+            .sidebar { width: 70px; padding: 2rem 0.5rem; align-items: center; }
+            .sidebar .logo, .sidebar span, .sidebar a text, .sidebar .logout-btn span { font-size: 0; display: none; }
+            .sidebar .menu a { justify-content: center; padding: 0.8rem; }
+            .sidebar .logout-btn { justify-content: center; padding: 0.8rem; }
+            .dashboard-main { margin-left: 70px; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">LeaveSphere</h2>
+            <ul class="menu">
+                <li>
+                    <a href="managerdash.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="leavereq.html">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Leave Requests</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        <a href="LandingPage.html" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- MAIN SECTION CONTAINER -->
+    <main class="dashboard-main">
+        <h1>Leave Requests</h1>
+
+        <div class="dashboard-card history-card">
+            <div class="table-responsive">
+                <table class="leave-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="leaveTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+<div id="confirmPopup"
+     style="
+     display:none;
+     position:fixed;
+     inset:0;
+     background:rgba(0,0,0,0.4);
+     justify-content:center;
+     align-items:center;
+     z-index:9999;">
+    <div style="
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        width:350px;
+        text-align:center;">
+        <h3 id="confirmTitle">
+            Confirm Action
+        </h3>
+        <p id="confirmText">
+            Are you sure?
+        </p>
+        <div style="
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+            justify-content:center;">
+            <button
+                    onclick="closePopup()"
+                    class="reject-btn">
+                Cancel
+            </button>
+            <button
+                    id="confirmBtn"
+                    class="approve-btn">
+                Confirm
+            </button>
+        </div>
+    </div>
+</div>
+<div id="historyPopup"
+     style="
+     display:none;
+     position:fixed;
+     inset:0;
+     background:rgba(0,0,0,0.4);
+     justify-content:center;
+     align-items:center;
+     z-index:9999;">
+
+    <div style="
+        background:white;
+        width:700px;
+        max-height:80vh;
+        overflow:auto;
+        padding:20px;
+        border-radius:12px;">
+        <h2 id="historyTitle">
+            Employee History
+        </h2>
+        <table
+                style="
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th>Reason</th>
+            </tr>
+            </thead>
+            <tbody id="historyBody">
+            </tbody>
+        </table>
+        <button
+                class="reject-btn"
+                style="margin-top:20px"
+                onclick="closeHistoryPopup()">
+            Close
+        </button>
+    </div>
+</div>
+<script>
+
+    const API_BASE = "http://localhost:8080/leave";
+
+    const token =
+        localStorage.getItem("token");
+
+    let selectedLeaveId = null;
+    let selectedAction = null;
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadLeaves
+    );
+
+    function getStatusClass(status){
+
+    if(status === "APPROVED")
+        return "approved-status";
+
+    if(status === "REJECTED")
+        return "rejected-status";
+
+    return "pending-status";
+}
+    async function loadLeaves(){
+
+        try{
+
+            const response = await fetch(
+                API_BASE+"/all",
+                {
+                    headers:{
+                        "Authorization":
+                        "Bearer " + token
+                    }
+                }
+            );
+
+            const leaves =
+                await response.json();
+
+            const tbody =
+                document.getElementById(
+                    "leaveTableBody"
+                );
+
+            tbody.innerHTML = "";
+
+            leaves.forEach(leave => {
+
+                tbody.innerHTML += `
+                    <tr>
+
+                        <td>
+                            ${leave.id}
+                        </td>
+
+                        <td style="font-weight:500; cursor:pointer; color:#e11d48;"
+                        onclick="toggleHistory(${leave.user.id},${leave.id})">
+                            ${leave.user.name}
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </td>
+
+                        <td>
+                            ${leave.leaveType}
+                        </td>
+
+                        <td>
+                            ${leave.startDate}
+                        </td>
+
+                        <td>
+                            ${leave.endDate}
+                        </td>
+
+                        <td style="
+                            color:var(--text-secondary);
+                            max-width:220px;">
+                            ${leave.reason}
+                        </td>
+                        <td>
+    <span class="${getStatusClass(leave.status)}">
+        ${leave.status}
+    </span>
+</td>
+
+                        <td>
+
+    ${
+        leave.status === "PENDING"
+        ?
+
+        `<div class="actions-cell">
+
+            <button
+                class="approve-btn"
+                onclick="showApprovePopup(${leave.id})">
+
+                <i class="fa-solid fa-check"></i>
+                Approve
+
+            </button>
+
+            <button
+                class="reject-btn"
+                onclick="showRejectPopup(${leave.id})">
+
+                <i class="fa-solid fa-xmark"></i>
+                Reject
+
+            </button>
+
+        </div>`
+
+        :
+
+        `<span style="
+            color: var(--text-secondary);
+            padding-left:1rem;">
+            —
+        </span>`
+    }
+
+</td>
+
+
+
+                    </tr>
+                    <tr
+    id="history-${leave.id}"
+    style="display:none;">
+
+    <td colspan="8">
+
+        <div
+            id="history-content-${leave.id}"
+            style="
+                padding:15px;
+                background:#fff1f2;
+                border-radius:8px;">
+
+            Loading...
+
+        </div>
+
+    </td>
+
+</tr>
+                `;
+
+            });
+
+        }
+        catch(error){
+            console.error(error);
+            alert("Failed to load requests");
+        }
+    }
+
+    function showApprovePopup(id){
+
+        selectedLeaveId = id;
+        selectedAction = "approve";
+
+        document.getElementById(
+            "confirmTitle"
+        ).innerText =
+            "Approve Leave";
+
+        document.getElementById(
+            "confirmText"
+        ).innerText =
+            "Approve this leave request?";
+
+        document.getElementById(
+            "confirmBtn"
+        ).onclick =
+            executeAction;
+
+        document.getElementById(
+            "confirmPopup"
+        ).style.display =
+            "flex";
+    }
+
+    function showRejectPopup(id){
+
+        selectedLeaveId = id;
+        selectedAction = "reject";
+
+        document.getElementById(
+            "confirmTitle"
+        ).innerText =
+            "Reject Leave";
+
+        document.getElementById(
+            "confirmText"
+        ).innerText =
+            "Reject this leave request?";
+
+        document.getElementById(
+            "confirmBtn"
+        ).onclick =
+            executeAction;
+
+        document.getElementById(
+            "confirmPopup"
+        ).style.display =
+            "flex";
+    }
+
+    function closePopup(){
+
+        document.getElementById(
+            "confirmPopup"
+        ).style.display =
+            "none";
+    }
+
+    async function executeAction(){
+
+        try{
+
+            const response = await fetch(
+
+                `${API_BASE}/${selectedAction}/${selectedLeaveId}`,
+
+                {
+                    method:"PUT",
+
+                    headers:{
+                        "Authorization":
+                        "Bearer " + token
+                    }
+                }
+            );
+
+            if(!response.ok){
+
+                const error =
+                    await response.text();
+
+                throw new Error(error);
+            }
+
+            closePopup();
+
+            loadLeaves();
+
+        }
+        catch(error){
+
+            alert(
+                error.message
+            );
+
+        }
+    }
+
+async function toggleHistory(
+    userId,
+    leaveId
+){
+
+    const historyRow =
+        document.getElementById(
+            `history-${leaveId}`
+        );
+
+    const contentDiv =
+        document.getElementById(
+            `history-content-${leaveId}`
+        );
+
+    if(historyRow.style.display === "table-row"){
+
+        historyRow.style.display = "none";
+        return;
+    }
+
+    try{
+
+        const response = await fetch(
+            `${API_BASE}/employee/${userId}`,
+            {
+                headers:{
+                    "Authorization":
+                    "Bearer " + token
+                }
+            }
+        );
+
+        const history =
+            await response.json();
+
+        contentDiv.innerHTML = "";
+
+        history.forEach(leave => {
+
+            contentDiv.innerHTML += `
+
+                <div style="
+    padding:12px;
+    margin-bottom:10px;
+    background:white;
+    border-radius:8px;
+    border-left:5px solid ${
+        leave.status === 'APPROVED'
+            ? '#10b981'
+            : leave.status === 'REJECTED'
+                ? '#ef4444'
+                : '#f59e0b'
+    };
+">
+
+                    <strong>
+                        Leave #${leave.id}
+                    </strong>
+
+                    <br><br>
+
+                    ${leave.startDate}
+                    →
+                    ${leave.endDate}
+
+                    <br>
+
+                    Status:
+<span class="${getStatusClass(leave.status)}">
+    ${leave.status}
+</span>
+
+                    <br>
+
+                    Type:
+                    ${leave.leaveType}
+
+                    <br>
+
+                    Reason:
+                    ${leave.reason}
+
+                </div>
+
+            `;
+        });
+
+        historyRow.style.display =
+            "table-row";
+
+    }
+    catch(error){
+
+        alert(
+            "Failed to load employee history"
+        );
+
+    }
+}
+
+</script>
+</body>
+</html>

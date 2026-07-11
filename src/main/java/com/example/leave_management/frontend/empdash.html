@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | LeaveSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- Core Theme Settings --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+    --bg-canvas: #fff5f5;
+    --bg-sidebar: #4c0519;
+    --bg-surface: #ffffff;
+    --text-primary: #881337;
+    --text-secondary: #9f1239;
+    --border-subtle: #ffe4e6;
+
+    --brand-color: #e11d48;
+    --brand-color-hover: #be123c;
+
+    /* Semantic Status Indicators */
+    --status-approved: #10b981;
+    --status-pending: #f59e0b;
+    --status-rejected: #ef4444;
+}
+
+        /* --- Global Reset Layouts --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 2.5rem;
+            padding-left: 0.5rem;
+            color: #ffffff;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .menu li.active a, .menu a:hover {
+            color: #ffffff;
+            background-color: #1e293b;
+        }
+
+        /* --- Workspace Main Framework --- */
+        .dashboard-main {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem 2.5rem;
+            max-width: 1400px;
+        }
+
+        /* --- Global Component Cards --- */
+        .dashboard-card {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+
+        /* --- Topbar Action Workspace --- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 2rem;
+        }
+
+        .topbar h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: transparent;
+            border: 1px solid var(--border-subtle);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #ef4444;
+        }
+
+        /* --- Metrics Summary Layout Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid .dashboard-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stats-grid h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .stats-grid p {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- Layout Grid Splitter --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- Leave Calendar Dashboard --- */
+        .calendar-card h2, .content-grid .dashboard-card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .calendar-header button {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .calendar-header button:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            background-color: var(--bg-surface);
+        }
+
+        .calendar-day.empty {
+            background-color: #f1f5f9;
+            border-color: transparent;
+        }
+
+        .calendar-day span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- Real-Time Operational Indicators --- */
+        .status-circle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            align-self: flex-end;
+        }
+
+        .status-circle.approved { background-color: var(--status-approved); }
+        .status-circle.pending { background-color: var(--status-pending); }
+        .status-circle.rejected { background-color: var(--status-rejected); }
+
+        .legend {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* --- Leave Summary Graphic Representation --- */
+        .chart-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .pie-chart {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            /* Calculated dynamic breakdown mapping metrics setup percentages: 45 / 8 / 12 */
+            background: conic-gradient(
+                var(--status-approved) 0% 69%,
+                var(--status-rejected) 69% 81%,
+                var(--status-pending) 81% 100%
+            );
+            position: relative;
+            box-shadow: inset 0 0 0 25px var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">LeaveSphere</h2>
+            <ul class="menu">
+                <li class="active">
+                    <a href="empdash.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="applyleave.html">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        Apply Leave
+                    </a>
+                </li>
+                <li>
+                    <a href="leavehist.html">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Leave History
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <h2>Employee Dashboard</h2>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="dashboard-card">
+                <h3>Leaves Taken</h3>
+                <p id="takenLeaves">—</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>Leaves Remaining</h3>
+                <p id="remainingLeaves">—</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="dashboard-card calendar-card">
+                <h2>Leave Calendar</h2>
+
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h2 id="monthYear"></h2>
+                    <button onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+
+                <div id="calendar" class="calendar-grid"></div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--status-approved)"></div> Approved</div>
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--status-pending)"></div> Pending</div>
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--status-rejected)"></div> Rejected</div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Leave Summary</h2>
+
+                <div class="chart-wrapper">
+                    <div class="pie-chart" id="pieChart"></div>
+                </div>
+
+                <div class="legend" id="pieLegend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background-color: var(--status-approved)"></div>
+                        Approved: 45
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background-color: var(--status-rejected)"></div>
+                        Rejected: 8
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background-color: var(--status-pending)"></div>
+                        Pending: 12
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+    let currentDate = new Date();
+    let leaveData = [];
+
+    // ===========================
+    // LOAD DASHBOARD STATS
+    // ===========================
+    async function loadStats(){
+        const response = await fetch(
+            "http://localhost:8080/dashboard/emp/stats",
+            {
+                headers:{
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+        const data = await response.json();
+        console.log("Dashboard Stats:", data);
+        document.getElementById("remainingLeaves").innerText = data.remainingLeaves;
+        document.getElementById("takenLeaves").innerText = data.leavesTaken;
+        updatePieChart(
+                data.approved,
+                data.rejected,
+                data.pending
+            );
+
+            updateLegend(
+                data.approved,
+                data.rejected,
+                data.pending
+            );
+    }
+
+    // ===========================
+    // LOAD CALENDAR DATA
+    // ===========================
+    async function loadCalendar(){
+        const response = await fetch(
+            "http://localhost:8080/dashboard/emp/calendar",
+            {
+                headers:{
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+        leaveData = await response.json();
+        generateCalendar();
+    }
+
+    // ===========================
+    // CREATE CALENDAR
+    // ===========================
+    function generateCalendar(){
+        const calendar = document.getElementById("calendar");
+        calendar.innerHTML="";
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        document.getElementById("monthYear").innerText = currentDate.toLocaleString(
+            "default",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const days = new Date(year, month + 1, 0).getDate();
+
+        // empty spaces
+        for(let i = 0; i < firstDay; i++){
+            let empty = document.createElement("div");
+            empty.className = "calendar-day empty";
+            calendar.appendChild(empty);
+        }
+
+        for(let day = 1; day <= days; day++){
+            let box = document.createElement("div");
+            box.className = "calendar-day";
+            box.innerHTML = `<span>${day}</span>`;
+            let date = new Date(year, month, day);
+            let status = getLeaveStatus(date);
+
+            if(status){
+                let circle = document.createElement("div");
+                circle.className = "status-circle " + status.toLowerCase();
+                box.appendChild(circle);
+            }
+            calendar.appendChild(box);
+        }
+    }
+
+    // ===========================
+    // CHECK LEAVE STATUS
+    // ===========================
+    function getLeaveStatus(date){
+        for(let leave of leaveData){
+            let start = new Date(leave.start);
+            let end = new Date(leave.end);
+            start.setHours(0,0,0,0);
+            end.setHours(23,59,59,999);
+            date.setHours(0,0,0,0);
+            if(date >= start && date <= end){
+                return leave.status;
+            }
+        }
+        return null;
+    }
+
+    // ===========================
+    // MONTH CHANGE
+    // ===========================
+    function changeMonth(value){
+        currentDate.setMonth(currentDate.getMonth() + value);
+        generateCalendar();
+    }
+
+    // ===========================
+    // LOGOUT
+    // ===========================
+    function logout(){
+        localStorage.removeItem("token");
+        window.location.href = "LandingPage.html";
+    }
+
+    // Safe System Initialization Engine Trigger
+    document.addEventListener("DOMContentLoaded", () => {
+        loadStats();
+        loadCalendar();
+    });
+
+    function updatePieChart(approved,rejected,pending){
+        const total =
+            approved + rejected + pending;
+        if(total === 0){
+            return;
+        }
+        const approvedPercent =
+            (approved / total) * 100;
+        const rejectedPercent =
+            (rejected / total) * 100;
+        const pendingPercent =
+            (pending / total) * 100;
+
+        document.getElementById("pieChart")
+            .style.background = `
+            conic-gradient(
+                var(--status-approved) 0%
+                ${approvedPercent}%,
+
+                var(--status-rejected)
+                ${approvedPercent}%
+                ${approvedPercent + rejectedPercent}%,
+
+                var(--status-pending)
+                ${approvedPercent + rejectedPercent}%
+                100%
+            )
+        `;
+    }
+
+    function updateLegend(approved,rejected,pending){
+
+        document.getElementById("pieLegend").innerHTML = `
+
+            <div class="legend-item">
+                <div class="legend-dot"
+                     style="background-color:var(--status-approved)">
+                </div>
+                Approved: ${approved}
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-dot"
+                     style="background-color:var(--status-rejected)">
+                </div>
+                Rejected: ${rejected}
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-dot"
+                     style="background-color:var(--status-pending)">
+                </div>
+                Pending: ${pending}
+            </div>
+
+        `;
+    }
+</script>
+</body>
+</html>
